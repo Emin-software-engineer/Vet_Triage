@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:Vet_Triage.Models"
+             x:Class="Vet_Triage.HistoryPage"
+             Title="Vaka Geçmişi"
+             BackgroundColor="#F4F7F5">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="22" Spacing="18">
+
+            <Label Text="📋 Vaka Geçmişi"
+                   FontSize="27"
+                   FontAttributes="Bold"
+                   TextColor="#173D31"/>
+            <Label Text="Bir vakaya dokunarak sonucunu yeniden görüntüle."
+                   FontSize="14"
+                   TextColor="#65766E"/>
+
+            <VerticalStackLayout x:Name="EmptyState" Spacing="14" IsVisible="False">
+                <Label Text="Henüz kayıtlı vaka yok."
+                       FontSize="14"
+                       TextColor="#75837C"/>
+                <Button Text="🚨 Yeni Vaka Oluştur"
+                        Clicked="OnNewCaseClicked"
+                        BackgroundColor="#176B52"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="14"
+                        HeightRequest="50"/>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout x:Name="CasesLayout" Spacing="12">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:TriageCase">
+                        <Border BackgroundColor="White"
+                                Stroke="#E2EBE5"
+                                StrokeShape="RoundRectangle 18"
+                                Padding="16">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnCaseTapped"/>
+                            </Border.GestureRecognizers>
+                            <VerticalStackLayout Spacing="8">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Label Text="{Binding PetName}"
+                                           FontSize="17"
+                                           FontAttributes="Bold"
+                                           TextColor="#173D31"
+                                           VerticalOptions="Center"/>
+                                    <Border Grid.Column="1"
+                                            BackgroundColor="{Binding LevelBackground}"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 10"
+                                            Padding="10,4">
+                                        <Label Text="{Binding LevelText}"
+                                               FontSize="11"
+                                               FontAttributes="Bold"
+                                               TextColor="{Binding LevelColor}"/>
+                                    </Border>
+                                </Grid>
+                                <Label Text="{Binding DateText}"
+                                       FontSize="12"
+                                       TextColor="#75837C"/>
+                                <Label Text="{Binding SymptomSummary}"
+                                       FontSize="13"
+                                       TextColor="#3A4A43"
+                                       LineBreakMode="WordWrap"/>
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <Button Text="Sonucu Gör"
+                                            Clicked="OnOpenClicked"
+                                            BackgroundColor="#E8EFEA"
+                                            TextColor="#173D31"
+                                            CornerRadius="12"
+                                            HeightRequest="40"/>
+                                    <Button Grid.Column="1"
+                                            Text="Sil"
+                                            Clicked="OnDeleteClicked"
+                                            BackgroundColor="#FDE9E5"
+                                            TextColor="#B3261E"
+                                            CornerRadius="12"
+                                            HeightRequest="40"/>
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Button x:Name="ClearButton"
+                    Text="Tüm Geçmişi Temizle"
+                    Clicked="OnClearAllClicked"
+                    IsVisible="False"
+                    BackgroundColor="White"
+                    TextColor="#B3261E"
+                    BorderColor="#B3261E"
+                    BorderWidth="1"
+                    CornerRadius="14"
+                    HeightRequest="48"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

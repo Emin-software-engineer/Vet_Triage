@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:Vet_Triage.Models"
+             x:Class="Vet_Triage.PetsPage"
+             Title="Hayvanlarım"
+             BackgroundColor="#F4F7F5">
+
+    <ScrollView x:Name="RootScroll">
+        <VerticalStackLayout Padding="22" Spacing="20">
+
+            <Label Text="🐶 Hayvanlarım"
+                   FontSize="27"
+                   FontAttributes="Bold"
+                   TextColor="#173D31"/>
+            <Label Text="Evcil dostlarını kaydet; vaka oluştururken bilgiler otomatik dolsun."
+                   FontSize="14"
+                   TextColor="#65766E"/>
+
+            <Border BackgroundColor="White"
+                    Stroke="#E2EBE5"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="18">
+                <VerticalStackLayout Spacing="12">
+                    <Label x:Name="FormTitle"
+                           Text="YENİ HAYVAN EKLE"
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           TextColor="#176B52"/>
+
+                    <Label Text="Hayvanın adı" TextColor="#173D31"/>
+                    <Entry x:Name="NameEntry"
+                           Placeholder="Örn. Pamuk"
+                           BackgroundColor="#F4F7F5"
+                           TextColor="Black"/>
+
+                    <Label Text="Hayvan türü" TextColor="#173D31"/>
+                    <Picker x:Name="SpeciesPicker"
+                            Title="Tür seç"
+                            BackgroundColor="#F4F7F5"
+                            TextColor="Black"
+                            TitleColor="Black">
+                        <Picker.Items>
+                            <x:String>Kedi</x:String>
+                            <x:String>Köpek</x:String>
+                            <x:String>Diğer</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Yaş (yıl)" TextColor="#173D31"/>
+                            <Entry x:Name="AgeEntry"
+                                   Placeholder="Örn. 3"
+                                   Keyboard="Numeric"
+                                   BackgroundColor="#F4F7F5"
+                                   TextColor="Black"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="Kilo (kg)" TextColor="#173D31"/>
+                            <Entry x:Name="WeightEntry"
+                                   Placeholder="Örn. 5"
+                                   Keyboard="Numeric"
+                                   BackgroundColor="#F4F7F5"
+                                   TextColor="Black"/>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Button x:Name="SaveButton"
+                            Text="Kaydet"
+                            Clicked="OnSaveClicked"
+                            BackgroundColor="#176B52"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            CornerRadius="14"
+                            HeightRequest="50"/>
+                    <Button x:Name="CancelButton"
+                            Text="Düzenlemeyi İptal Et"
+                            Clicked="OnCancelEditClicked"
+                            IsVisible="False"
+                            BackgroundColor="#E8EFEA"
+                            TextColor="#173D31"
+                            CornerRadius="14"
+                            HeightRequest="46"/>
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="Kayıtlı Hayvanlar"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   TextColor="#173D31"/>
+
+            <Label x:Name="EmptyLabel"
+                   Text="Henüz hayvan eklemedin. Yukarıdaki formdan ilk dostunu ekleyebilirsin."
+                   FontSize="13"
+                   TextColor="#75837C"/>
+
+            <VerticalStackLayout x:Name="PetsLayout" Spacing="12">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="models:Pet">
+                        <Border BackgroundColor="White"
+                                Stroke="#E2EBE5"
+                                StrokeShape="RoundRectangle 18"
+                                Padding="16">
+                            <VerticalStackLayout Spacing="12">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                                    <Border BackgroundColor="#DDF3E8"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 14"
+                                            Padding="10">
+                                        <Label Text="{Binding Emoji}" FontSize="28"/>
+                                    </Border>
+                                    <VerticalStackLayout Grid.Column="1"
+                                                         VerticalOptions="Center"
+                                                         Spacing="2">
+                                        <Label Text="{Binding Name}"
+                                               FontSize="17"
+                                               FontAttributes="Bold"
+                                               TextColor="#173D31"/>
+                                        <Label Text="{Binding Details}"
+                                               FontSize="12"
+                                               TextColor="#75837C"/>
+                                    </VerticalStackLayout>
+                                </Grid>
+                                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                                    <Button Text="🚨 Vaka Başlat"
+                                            Clicked="OnStartCaseClicked"
+                                            BackgroundColor="#176B52"
+                                            TextColor="White"
+                                            CornerRadius="12"
+                                            HeightRequest="42"/>
+                                    <Button Grid.Column="1"
+                                            Text="Düzenle"
+                                            Clicked="OnEditClicked"
+                                            BackgroundColor="#E8EFEA"
+                                            TextColor="#173D31"
+                                            CornerRadius="12"
+                                            HeightRequest="42"/>
+                                    <Button Grid.Column="2"
+                                            Text="Sil"
+                                            Clicked="OnDeleteClicked"
+                                            BackgroundColor="#FDE9E5"
+                                            TextColor="#B3261E"
+                                            CornerRadius="12"
+                                            HeightRequest="42"/>
+                                </Grid>
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
